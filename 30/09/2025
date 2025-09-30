@@ -1,0 +1,21 @@
+New Chat
+24 lines
+
+document.getElementById('formReserva').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const nome = document.getElementById('nome').value.trim();
+    const telefone = document.getElementById('telefone').value.trim();
+    const data = document.getElementById('data').value;
+    const hora = document.getElementById('hora').value;
+    const pessoas = document.getElementById('pessoas').value;
+    if (!nome || !telefone || !data || !hora || !pessoas) {
+        alert('Por favor, preencha todos os campos.');
+        return;
+    }
+    // Aqui você poderia enviar os dados para um servidor via fetch/AJAX
+    // Por enquanto, só mostra uma mensagem de confirmação
+    const mensagem = `Reserva confirmada para ${nome} no dia ${data} às ${hora} para ${pessoas} pessoa(s).`;
+    document.getElementById('mensagem').textContent = mensagem;
+    // Limpar formulário
+    this.reset();
+});
